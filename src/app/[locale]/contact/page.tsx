@@ -14,9 +14,9 @@ export default async function ContactPage({
   const t = await getTranslations("contact");
 
   return (
-    <>
+    <div className="flex flex-col min-h-[100dvh]">
       <Header />
-      <main className="pt-24 pb-16 px-6">
+      <main className="pt-24 pb-16 px-6 flex-1">
         <div className="max-w-2xl mx-auto">
           <h1 className="text-4xl md:text-5xl font-bold mb-3 font-[family-name:var(--font-heading)]">
             {t("title")}
@@ -27,6 +27,6 @@ export default async function ContactPage({
       </main>
       <Footer />
       <LocaleSuggester />
-    </>
+    </div>
   );
 }

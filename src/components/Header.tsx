@@ -2,39 +2,24 @@
 
 import { useState, useEffect } from "react";
 import { useTranslations } from "next-intl";
-import { Menu, X } from "lucide-react";
+import { Menu, X, ExternalLink } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "@/i18n/navigation";
+import Image from "next/image";
 import ThemeToggle from "./ThemeToggle";
 import LocaleSwitch from "./LocaleSwitch";
+import { useTheme } from "@/hooks/useTheme";
 
 export default function Header() {
   const t = useTranslations("header");
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [theme, setTheme] = useState<"light" | "dark">("light");
+  const theme = useTheme();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => {
-    const check = () => {
-      setTheme(
-        document.documentElement.getAttribute("data-theme") === "dark"
-          ? "dark"
-          : "light"
-      );
-    };
-    check();
-    const observer = new MutationObserver(check);
-    observer.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ["data-theme"],
-    });
-    return () => observer.disconnect();
   }, []);
 
   return (
@@ -58,7 +43,7 @@ export default function Header() {
 
           {/* HiramLab wordmark */}
           <Link href="/" className="flex items-center">
-            <img
+            <Image
               src={
                 theme === "dark"
                   ? "/assets/main-lab-dark-yellow.webp"
@@ -67,9 +52,10 @@ export default function Header() {
               alt="HiramLab"
               width={120}
               height={28}
+              priority
               className="hidden sm:block h-7 w-auto"
             />
-            <img
+            <Image
               src={
                 theme === "dark"
                   ? "/assets/lab-short-dark-yellow.webp"
@@ -78,6 +64,7 @@ export default function Header() {
               alt="HiLab"
               width={40}
               height={28}
+              priority
               className="sm:hidden h-7 w-auto"
             />
           </Link>
@@ -86,13 +73,13 @@ export default function Header() {
         <nav className="hidden md:flex items-center justify-center gap-8">
           <Link
             href="/projects"
-            className="text-sm font-medium text-[var(--ink)]/70 hover:text-[var(--ink)] transition-colors font-[family-name:var(--font-heading)]"
+            className="text-base font-medium text-[var(--ink)]/70 hover:text-[var(--ink)] transition-colors font-[family-name:var(--font-heading)]"
           >
             {t("projects")}
           </Link>
           <Link
             href="/contact"
-            className="text-sm font-medium text-[var(--ink)]/70 hover:text-[var(--ink)] transition-colors font-[family-name:var(--font-heading)]"
+            className="text-base font-medium text-[var(--ink)]/70 hover:text-[var(--ink)] transition-colors font-[family-name:var(--font-heading)]"
           >
             {t("contact")}
           </Link>
@@ -100,9 +87,9 @@ export default function Header() {
             href="https://hiram.work"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-sm font-medium text-[var(--accent)] hover:opacity-80 transition-opacity font-[family-name:var(--font-heading)]"
+            className="text-base font-medium text-[var(--accent)] hover:opacity-80 transition-opacity font-[family-name:var(--font-heading)] inline-flex items-center gap-1"
           >
-            {t("founder")}
+            {t("founder")} <ExternalLink size={14} />
           </a>
         </nav>
 
@@ -139,9 +126,9 @@ export default function Header() {
                 href="https://hiram.work"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-lg font-medium text-[var(--accent)] font-[family-name:var(--font-heading)]"
+                className="text-lg font-medium text-[var(--accent)] font-[family-name:var(--font-heading)] inline-flex items-center gap-1"
               >
-                {t("founder")}
+                {t("founder")} <ExternalLink size={14} />
               </a>
               <div className="flex items-center gap-3 pt-2 border-t border-[var(--border)]">
                 <LocaleSwitch />

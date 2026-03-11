@@ -5,6 +5,7 @@ import FeaturedProjects from "@/components/FeaturedProjects";
 import Philosophy from "@/components/Philosophy";
 import Footer from "@/components/Footer";
 import LocaleSuggester from "@/components/LocaleSuggester";
+import { getFeaturedProjects } from "@/lib/projects";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -38,6 +39,7 @@ export default async function Home({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  const featuredProjects = getFeaturedProjects();
 
   return (
     <>
@@ -51,7 +53,7 @@ export default async function Home({
       <Header />
       <main id="main">
         <Hero />
-        <FeaturedProjects />
+        <FeaturedProjects projects={featuredProjects} />
         <Philosophy />
       </main>
       <Footer />

@@ -2,6 +2,7 @@
 
 import { motion, useReducedMotion, type Variants } from "framer-motion";
 import { useState, useEffect } from "react";
+import { useTheme } from "@/hooks/useTheme";
 
 interface LogoHiramLabProps {
   size?: number;
@@ -39,24 +40,7 @@ export default function LogoHiramLab({
 }: LogoHiramLabProps) {
   const prefersReducedMotion = useReducedMotion();
   const [showFinal, setShowFinal] = useState(!!prefersReducedMotion);
-  const [theme, setTheme] = useState<"light" | "dark">("light");
-
-  useEffect(() => {
-    const check = () => {
-      setTheme(
-        document.documentElement.getAttribute("data-theme") === "dark"
-          ? "dark"
-          : "light"
-      );
-    };
-    check();
-    const observer = new MutationObserver(check);
-    observer.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ["data-theme"],
-    });
-    return () => observer.disconnect();
-  }, []);
+  const theme = useTheme();
 
   useEffect(() => {
     if (prefersReducedMotion) {
@@ -80,34 +64,33 @@ export default function LogoHiramLab({
     strokeMiterlimit: 1.5,
   };
 
+  /* Content lives in ~y 300–650 of the 1000×1000 canvas */
+  const croppedViewBox = "0 300 1000 350";
+
   /* Reduced motion: static image only */
   if (prefersReducedMotion) {
     return (
       <div
-        className={`relative aspect-square ${className}`}
+        className={`relative w-full h-full overflow-hidden ${className}`}
         style={size ? { width: size, height: size } : undefined}
       >
-        <img
-          src={imgSrc}
-          alt="HiramLab"
-          width={1000}
-          height={1000}
-          className="w-full h-full"
-        />
+        <svg width="100%" height="100%" viewBox={croppedViewBox}>
+          <image href={imgSrc} x="0" y="0" width="1000" height="1000" />
+        </svg>
       </div>
     );
   }
 
   return (
     <div
-      className={`relative aspect-square ${className}`}
+      className={`relative w-full h-full overflow-hidden ${className}`}
       style={size ? { width: size, height: size } : undefined}
     >
       {/* Layer 1: Fading SVG — lines, red trap, green circle, etc. (no blue blocks/gray trap) */}
       <motion.svg
         width="100%"
         height="100%"
-        viewBox="0 0 1000 1000"
+        viewBox={croppedViewBox}
         initial="hidden"
         animate="visible"
         role="img"
@@ -208,7 +191,7 @@ export default function LogoHiramLab({
       <motion.svg
         width="100%"
         height="100%"
-        viewBox="0 0 1000 1000"
+        viewBox={croppedViewBox}
         initial="hidden"
         animate="visible"
         className="absolute inset-0"
@@ -244,18 +227,19 @@ export default function LogoHiramLab({
         </motion.g>
       </motion.svg>
 
-      {/* Layer 3: Full SVG img — crossfades in (light: blocks hidden, dark: textured golden visible) */}
-      <img
-        src={imgSrc}
-        alt="HiramLab"
-        width={1000}
-        height={1000}
-        className="absolute inset-0 w-full h-full"
+      {/* Layer 3: Full raster img via <svg><image> — same viewBox crop guarantees alignment */}
+      <svg
+        width="100%"
+        height="100%"
+        viewBox={croppedViewBox}
+        className="absolute inset-0"
         style={{
           opacity: showFinal ? 1 : 0,
           transition: "opacity 0.6s ease",
         }}
-      />
+      >
+        <image href={imgSrc} x="0" y="0" width="1000" height="1000" />
+      </svg>
     </div>
   );
 }

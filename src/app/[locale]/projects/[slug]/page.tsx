@@ -24,9 +24,9 @@ export default async function ProjectPage({
   if (!project) notFound();
 
   return (
-    <>
+    <div className="flex flex-col min-h-[100dvh]">
       <Header />
-      <main className="pt-24 pb-16 px-6 blueprint-grid min-h-screen">
+      <main className="pt-24 pb-16 px-6 flex-1">
         <ProjectSheet
           title={project.title}
           description={project.description}
@@ -41,6 +41,6 @@ export default async function ProjectPage({
       </main>
       <Footer />
       <LocaleSuggester />
-    </>
+    </div>
   );
 }

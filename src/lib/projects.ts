@@ -12,6 +12,7 @@ export interface ProjectMeta {
   category: "ai" | "web" | "tool" | "desktop";
   liveUrl?: string;
   repoUrl?: string;
+  featured?: boolean;
 }
 
 export interface Project extends ProjectMeta {
@@ -44,6 +45,10 @@ export function getProjectBySlug(slug: string): Project | null {
   const { data, content } = matter(raw);
 
   return { ...(data as ProjectMeta), content };
+}
+
+export function getFeaturedProjects(): ProjectMeta[] {
+  return getAllProjects().filter((p) => p.featured);
 }
 
 export function getAllSlugs(): string[] {

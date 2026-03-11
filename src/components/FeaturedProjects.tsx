@@ -6,51 +6,13 @@ import { useRef } from "react";
 import { Link } from "@/i18n/navigation";
 import { ExternalLink, ArrowRight } from "lucide-react";
 import PulsingNode from "./PulsingNode";
+import type { ProjectMeta } from "@/lib/projects";
 
-interface FeaturedProject {
-  slug: string;
-  title: string;
-  description: string;
-  status: string;
-  stack: string[];
-  liveUrl?: string;
+interface FeaturedProjectsProps {
+  projects: ProjectMeta[];
 }
 
-const featured: FeaturedProject[] = [
-  {
-    slug: "hanziflow",
-    title: "HanziFlow",
-    description:
-      "6-tool ecosystem for Mandarin learning with local AI on Apple Silicon",
-    status: "active",
-    stack: ["Next.js", "Python", "FastAPI", "Ollama"],
-  },
-  {
-    slug: "endopolis",
-    title: "Endopolis",
-    description:
-      "Production medical system — 200+ patients, 80% scheduling reduction",
-    status: "active",
-    stack: ["Next.js", "Prisma", "PostgreSQL"],
-    liveUrl: "https://endopolis.vercel.app",
-  },
-  {
-    slug: "contextdistill",
-    title: "ContextDistill",
-    description: "CLI for document-to-Markdown conversion optimized for LLMs",
-    status: "stable",
-    stack: ["Python", "Pandoc", "Ollama"],
-  },
-  {
-    slug: "precision-scroll-capture",
-    title: "Precision Scroll Capture",
-    description: "Browser extension for long-scroll area capture and stitching",
-    status: "stable",
-    stack: ["JavaScript", "Chrome APIs", "Canvas"],
-  },
-];
-
-export default function FeaturedProjects() {
+export default function FeaturedProjects({ projects }: FeaturedProjectsProps) {
   const t = useTranslations("featured");
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-100px" });
@@ -68,7 +30,7 @@ export default function FeaturedProjects() {
         </motion.h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {featured.map((project, i) => (
+          {projects.map((project, i) => (
             <motion.div
               key={project.slug}
               initial={{ opacity: 0, y: 30 }}

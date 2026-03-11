@@ -16,9 +16,9 @@ export default async function ProjectsPage({
   const projects = getAllProjects();
 
   return (
-    <>
+    <div className="flex flex-col min-h-[100dvh]">
       <Header />
-      <main className="pt-24 pb-16 px-6">
+      <main className="pt-24 pb-16 px-6 flex-1">
         <div className="max-w-6xl mx-auto">
           <h1 className="text-4xl md:text-5xl font-bold mb-8 font-[family-name:var(--font-heading)]">
             {t("title")}
@@ -28,6 +28,6 @@ export default async function ProjectsPage({
       </main>
       <Footer />
       <LocaleSuggester />
-    </>
+    </div>
   );
 }

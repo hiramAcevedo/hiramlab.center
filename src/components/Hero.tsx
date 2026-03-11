@@ -5,30 +5,20 @@ import { motion } from "framer-motion";
 import { Link } from "@/i18n/navigation";
 import LogoHiramLab from "./LogoHiramLab";
 import LogoHiramLabShort from "./LogoHiramLabShort";
-import DecorativeBlock from "./DecorativeBlock";
+import GenerativeBackground from "./GenerativeBackground";
 
 export default function Hero() {
   const t = useTranslations("hero");
 
   return (
     <section className="h-[100dvh] flex flex-col items-center justify-center px-6 relative overflow-hidden">
-      {/* Decorative blocks in corners */}
-      <DecorativeBlock
-        className="top-24 -left-8 opacity-60"
-        rotation={-3}
-        size={{ w: 140, h: 90 }}
-      />
-      <DecorativeBlock
-        className="bottom-32 -right-6 opacity-50"
-        rotation={2}
-        size={{ w: 100, h: 70 }}
-      />
+      <GenerativeBackground />
 
-      <div className="max-w-3xl w-full flex flex-col items-center text-center gap-8 relative z-10">
-        <div className="w-full max-h-[40dvh] aspect-square shrink hidden sm:block">
+      <div className="max-w-5xl w-full flex flex-col items-center text-center gap-4 relative z-10">
+        <div className="w-full max-w-4xl h-[28dvh] md:h-[35dvh] shrink-0 hidden sm:block">
           <LogoHiramLab />
         </div>
-        <div className="w-full max-h-[40dvh] aspect-square shrink sm:hidden">
+        <div className="w-full h-[35dvh] shrink-0 sm:hidden">
           <LogoHiramLabShort />
         </div>
 
