@@ -1,0 +1,27 @@
+---
+title: ContextDistill
+slug: contextdistill
+description: CLI tool for converting documents to Markdown optimized for LLM context windows
+status: stable
+license: MIT
+stack:
+  - Python
+  - Pandoc
+  - pypdf
+  - BeautifulSoup
+  - trafilatura
+  - Ollama
+category: tool
+---
+
+# ContextDistill
+
+A modular CLI pipeline that converts DOCX, PDF, HTML, and URLs into clean Markdown optimized for LLM consumption.
+
+## Features
+
+- Multi-format input (DOCX, PDF, HTML, URL)
+- OCR via local models (LM Studio/Ollama)
+- Boilerplate removal with trafilatura
+- SSE streaming for progress feedback
+- Protocol-based architecture for extensibility

@@ -1,26 +1,137 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #FFFFFF;
+  --ink: #000000;
+  --accent: #FF0000;
+  --accent-secondary: #0014FF;
+  --accent-green: #137B0C;
+  --block-blue: rgba(0, 20, 255, 0.46);
+  --gray-tech: rgba(113, 127, 132, 0.44);
+  --surface-1: #FAFAFA;
+  --surface-2: #F0F0F0;
+  --border: #E6E6E6;
+  --grid-color: #E6E6E6;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-6: 3rem;
+  --space-8: 4rem;
+  --font-heading: var(--font-rajdhani), sans-serif;
+  --font-body: var(--font-ibm-plex-sans), sans-serif;
+  --font-code: var(--font-jetbrains-mono), monospace;
+  --font-logo: var(--font-libre-bodoni), 'Bodoni 72 Oldstyle', 'Didot', Georgia, serif;
+}
+
+[data-theme="dark"] {
+  --bg: #000000;
+  --ink: #FFFFFF;
+  --accent: #FF0000;
+  --accent-secondary: #FDC400;
+  --block-blue: rgba(253, 196, 0, 0.94);
+  --surface-1: #0A0A0A;
+  --surface-2: #1A1A1A;
+  --border: #2F2F2F;
+  --grid-color: #1A1A1A;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-ink: var(--ink);
+  --color-accent: var(--accent);
+  --color-accent-secondary: var(--accent-secondary);
+  --color-accent-green: var(--accent-green);
+  --color-surface-1: var(--surface-1);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --font-heading: var(--font-heading);
+  --font-body: var(--font-body);
+  --font-code: var(--font-code);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+
+::selection {
+  background: var(--accent);
+  color: #FFFFFF;
+}
+
+*:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.skip-to-content {
+  position: absolute;
+  top: -100%;
+  left: 0;
+  z-index: 100;
+  padding: var(--space-2) var(--space-3);
+  background: var(--accent);
+  color: #FFFFFF;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-to-content:focus {
+  top: 0;
+}
+
+/* Blueprint grid background */
+.blueprint-grid {
+  background-image:
+    linear-gradient(var(--grid-color) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* MDX prose */
+.prose h1, .prose h2, .prose h3 {
+  font-family: var(--font-heading);
+}
+
+.prose code {
+  font-family: var(--font-code);
+  font-size: 0.875em;
+  background: var(--surface-2);
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+}
+
+.prose pre {
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem;
+  overflow-x: auto;
+}
+
+.prose pre code {
+  background: transparent;
+  padding: 0;
+}
+
+.prose a {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

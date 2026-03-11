@@ -1,0 +1,91 @@
+{
+  "header": {
+    "projects": "Projects",
+    "contact": "Contact",
+    "enterLab": "Enter Lab",
+    "founder": "Meet the Founder"
+  },
+  "hero": {
+    "subtitle": "Personal R&D Platform — Sovereign Infrastructure, Local AI & Open Source",
+    "tagline": "Exploring the intersection of local AI, modular architecture, and sovereign computing.",
+    "exploreProjects": "Explore Projects",
+    "contactUs": "Get in Touch"
+  },
+  "featured": {
+    "title": "Featured Projects",
+    "viewAll": "View All Projects"
+  },
+  "philosophy": {
+    "title": "Philosophy",
+    "localFirst": {
+      "title": "Local-First",
+      "desc": "Run AI models and services on your own hardware. No cloud dependency, no data leaks."
+    },
+    "modular": {
+      "title": "Modular",
+      "desc": "Every tool is a composable unit. Mix, replace, extend — without breaking the chain."
+    },
+    "openSource": {
+      "title": "Open Source",
+      "desc": "Knowledge should be free. Tools should be auditable. Code should be shared."
+    },
+    "sovereign": {
+      "title": "Sovereign",
+      "desc": "Own your infrastructure. Own your data. Own your digital identity."
+    }
+  },
+  "projects": {
+    "title": "All Projects",
+    "all": "All",
+    "filterAi": "AI & ML",
+    "filterWeb": "Web",
+    "filterTool": "Tools",
+    "filterDesktop": "Desktop",
+    "status": {
+      "active": "Active",
+      "stable": "Stable",
+      "mvp": "MVP",
+      "development": "In Development"
+    }
+  },
+  "projectDetail": {
+    "stack": "Tech Stack",
+    "status": "Status",
+    "license": "License",
+    "links": "Links",
+    "live": "Live Demo",
+    "repo": "Repository",
+    "back": "Back to Projects"
+  },
+  "contact": {
+    "title": "Contact",
+    "subtitle": "Interested in collaborating or have a question about a project?",
+    "name": "Name",
+    "email": "Email",
+    "subject": "Subject",
+    "message": "Message",
+    "send": "Send Message",
+    "sending": "Sending...",
+    "success": "Message sent! We'll respond soon.",
+    "error": "Something went wrong. Please try again.",
+    "namePlaceholder": "Your name",
+    "emailPlaceholder": "you@example.com",
+    "messagePlaceholder": "Tell us about your idea...",
+    "subjects": {
+      "collaboration": "Collaboration",
+      "job": "Job Opportunity",
+      "question": "Question",
+      "other": "Other"
+    }
+  },
+  "footer": {
+    "copyright": "© 2026 HiramLab by Hiram Acevedo",
+    "hiramWork": "hiram.work"
+  },
+  "localeSuggester": {
+    "suggest": "¿Prefieres español?",
+    "switch": "Cambiar",
+    "suggestEn": "Prefer English?",
+    "switchEn": "Switch"
+  }
+}

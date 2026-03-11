@@ -1,0 +1,32 @@
+---
+title: Precision Scroll Capture
+slug: precision-scroll-capture
+description: Browser extension for capturing long-scroll areas via auto-scroll and viewport stitching
+status: stable
+license: MIT
+stack:
+  - JavaScript
+  - Chrome APIs
+  - Manifest V3
+  - Canvas API
+  - Clipboard API
+category: tool
+---
+
+# Precision Scroll Capture
+
+A Chromium browser extension that captures long-scrolling page areas by automatically scrolling and stitching multiple viewport captures.
+
+## How It Works
+
+1. Select the area to capture with a visual overlay
+2. Extension auto-scrolls and captures each viewport
+3. Canvas API stitches captures into a single image
+4. Result copied to clipboard or downloaded
+
+## Technical Details
+
+- Built on Manifest V3 with Service Workers
+- Content Script injection for page interaction
+- Message passing between background and content scripts
+- Compatible with Brave and all Chromium browsers

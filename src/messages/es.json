@@ -1,0 +1,91 @@
+{
+  "header": {
+    "projects": "Proyectos",
+    "contact": "Contacto",
+    "enterLab": "Entrar al Lab",
+    "founder": "Conoce al Fundador"
+  },
+  "hero": {
+    "subtitle": "Plataforma Personal de I+D — Infraestructura Soberana, IA Local y Open Source",
+    "tagline": "Explorando la intersección de IA local, arquitectura modular y computación soberana.",
+    "exploreProjects": "Explorar Proyectos",
+    "contactUs": "Contacto"
+  },
+  "featured": {
+    "title": "Proyectos Destacados",
+    "viewAll": "Ver Todos los Proyectos"
+  },
+  "philosophy": {
+    "title": "Filosofía",
+    "localFirst": {
+      "title": "Local-First",
+      "desc": "Ejecuta modelos de IA y servicios en tu propio hardware. Sin dependencia de la nube, sin fugas de datos."
+    },
+    "modular": {
+      "title": "Modular",
+      "desc": "Cada herramienta es una unidad componible. Mezcla, reemplaza, extiende — sin romper la cadena."
+    },
+    "openSource": {
+      "title": "Open Source",
+      "desc": "El conocimiento debe ser libre. Las herramientas deben ser auditables. El código debe compartirse."
+    },
+    "sovereign": {
+      "title": "Soberano",
+      "desc": "Sé dueño de tu infraestructura. Sé dueño de tus datos. Sé dueño de tu identidad digital."
+    }
+  },
+  "projects": {
+    "title": "Todos los Proyectos",
+    "all": "Todos",
+    "filterAi": "IA y ML",
+    "filterWeb": "Web",
+    "filterTool": "Herramientas",
+    "filterDesktop": "Escritorio",
+    "status": {
+      "active": "Activo",
+      "stable": "Estable",
+      "mvp": "MVP",
+      "development": "En Desarrollo"
+    }
+  },
+  "projectDetail": {
+    "stack": "Stack Tecnológico",
+    "status": "Estado",
+    "license": "Licencia",
+    "links": "Enlaces",
+    "live": "Demo en Vivo",
+    "repo": "Repositorio",
+    "back": "Volver a Proyectos"
+  },
+  "contact": {
+    "title": "Contacto",
+    "subtitle": "¿Interesado en colaborar o tienes una pregunta sobre un proyecto?",
+    "name": "Nombre",
+    "email": "Correo",
+    "subject": "Asunto",
+    "message": "Mensaje",
+    "send": "Enviar Mensaje",
+    "sending": "Enviando...",
+    "success": "¡Mensaje enviado! Responderemos pronto.",
+    "error": "Algo salió mal. Intenta de nuevo.",
+    "namePlaceholder": "Tu nombre",
+    "emailPlaceholder": "tu@ejemplo.com",
+    "messagePlaceholder": "Cuéntanos sobre tu idea...",
+    "subjects": {
+      "collaboration": "Colaboración",
+      "job": "Oportunidad Laboral",
+      "question": "Pregunta",
+      "other": "Otro"
+    }
+  },
+  "footer": {
+    "copyright": "© 2026 HiramLab por Hiram Acevedo",
+    "hiramWork": "hiram.work"
+  },
+  "localeSuggester": {
+    "suggest": "¿Prefieres español?",
+    "switch": "Cambiar",
+    "suggestEn": "Prefer English?",
+    "switchEn": "Switch"
+  }
+}
