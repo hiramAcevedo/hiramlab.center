@@ -36,14 +36,14 @@ const libreBodoni = Libre_Bodoni({
 });
 
 export const metadata: Metadata = {
-  title: "HiramLab — Personal R&D Platform",
+  title: "HiramLab — Code, Content & Learning in Public",
   description:
-    "Sovereign infrastructure, local AI, and open-source tools. Research & development lab by Hiram Acevedo.",
+    "A public sandbox for building projects and sharing tech knowledge. Local AI, sovereign infra, and open-source tools by Hiram Acevedo.",
   metadataBase: new URL("https://hiramlab.center"),
   openGraph: {
-    title: "HiramLab — Personal R&D Platform",
+    title: "HiramLab — Code, Content & Learning in Public",
     description:
-      "Sovereign infrastructure, local AI, and open-source tools by Hiram Acevedo.",
+      "A public sandbox for building projects and sharing tech knowledge. By Hiram Acevedo.",
     url: "https://hiramlab.center",
     siteName: "HiramLab",
     type: "website",
