@@ -3,11 +3,13 @@
     "projects": "Projects",
     "contact": "Contact",
     "enterLab": "Enter Lab",
-    "founder": "The Builder → hiram.work"
+    "founder": "About Hiram"
   },
   "hero": {
-    "subtitle": "Personal R&D Platform — Sovereign Infrastructure, Local AI & Open Source",
-    "tagline": "Exploring the intersection of local AI, modular architecture, and sovereign computing.",
+    "subtitle": "Personal R&D Lab — Experiments in AI, Web Architecture & Open Source",
+    "tagline": "Where ideas become tools. Building, breaking, and learning in the open.",
+    "byLine": "a project by Hiram Acevedo",
+    "byLineTooltip": "Who's that? ↓",
     "exploreProjects": "Explore Projects",
     "contactUs": "Get in Touch"
   },
@@ -17,21 +19,31 @@
   },
   "philosophy": {
     "title": "Philosophy",
-    "localFirst": {
-      "title": "Local-First",
-      "desc": "Run AI models and services on your own hardware. No cloud dependency, no data leaks."
+    "experiment": {
+      "title": "Experiment",
+      "desc": "Every project starts as a 'what if?' Build fast, test assumptions, and iterate until the idea clicks."
     },
-    "modular": {
-      "title": "Modular",
-      "desc": "Every tool is a composable unit. Mix, replace, extend — without breaking the chain."
+    "learnPublic": {
+      "title": "Learn in Public",
+      "desc": "Share the process, not just the result. Open-source code, write-ups, and honest post-mortems."
     },
-    "openSource": {
-      "title": "Open Source",
-      "desc": "Knowledge should be free. Tools should be auditable. Code should be shared."
+    "buildUnderstand": {
+      "title": "Build to Understand",
+      "desc": "The best way to learn a technology is to ship something real with it. No tutorials — real problems."
     },
-    "sovereign": {
-      "title": "Sovereign",
-      "desc": "Own your infrastructure. Own your data. Own your digital identity."
+    "delight": {
+      "title": "Delight in Details",
+      "desc": "Smooth animations, clean APIs, readable code. Craft matters at every layer of the stack."
+    }
+  },
+  "whosHiram": {
+    "title": "Who's Hiram?",
+    "bio": "Fullstack developer, constant experimenter, and the person behind every project in this lab. Currently finishing a CS degree at Universidad de Guadalajara while building tools that merge AI with real-world problems.",
+    "cta": "Full Profile",
+    "stats": {
+      "projects": "21+ projects shipped",
+      "gpa": "95.64 GPA",
+      "stack": "Next.js · Java · Python · AI"
     }
   },
   "projects": {
@@ -58,24 +70,36 @@
     "back": "Back to Projects"
   },
   "contact": {
-    "title": "Contact",
-    "subtitle": "Interested in collaborating or have a question about a project?",
+    "title": "Get in Touch",
+    "subtitle": "Conferences, collaborations, brand partnerships — let's build something together.",
+    "hiringTitle": "Looking to hire or need a project built?",
+    "hiringDesc": "Head over to hiram.work for hiring and freelance inquiries.",
+    "tabs": {
+      "collaboration": "Collaboration",
+      "conference": "Conference",
+      "brand": "Brand / Sponsor"
+    },
+    "tabDesc": {
+      "collaboration": "Open-source contributions, joint projects, research partnerships, or technical collaborations.",
+      "conference": "Speaking invitations, workshop proposals, panel discussions, or meetup talks.",
+      "brand": "Sponsorship opportunities, brand partnerships, product reviews, or content collaborations."
+    },
     "name": "Name",
     "email": "Email",
-    "subject": "Subject",
+    "organization": "Organization",
+    "optional": "optional",
+    "orgPlaceholder": "Your company, event, or community",
     "message": "Message",
     "send": "Send Message",
     "sending": "Sending...",
-    "success": "Message sent! We'll respond soon.",
+    "success": "Message sent! We'll get back to you soon.",
     "error": "Something went wrong. Please try again.",
     "namePlaceholder": "Your name",
     "emailPlaceholder": "you@example.com",
-    "messagePlaceholder": "Tell us about your idea...",
-    "subjects": {
-      "collaboration": "Collaboration",
-      "job": "Job Opportunity",
-      "question": "Question",
-      "other": "Other"
+    "messagePlaceholders": {
+      "collaboration": "Tell us about the project or idea you'd like to collaborate on...",
+      "conference": "Event details, dates, topic, and what you're looking for in a speaker...",
+      "brand": "Your brand, the opportunity, and how you see us working together..."
     }
   },
   "footer": {

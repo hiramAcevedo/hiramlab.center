@@ -3,6 +3,7 @@ import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import FeaturedProjects from "@/components/FeaturedProjects";
 import Philosophy from "@/components/Philosophy";
+import WhosHiram from "@/components/WhosHiram";
 import Footer from "@/components/Footer";
 import LocaleSuggester from "@/components/LocaleSuggester";
 import { getFeaturedProjects } from "@/lib/projects";
@@ -55,6 +56,7 @@ export default async function Home({
         <Hero />
         <FeaturedProjects projects={featuredProjects} />
         <Philosophy />
+        <WhosHiram />
       </main>
       <Footer />
       <LocaleSuggester />

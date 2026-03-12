@@ -3,13 +3,13 @@
 import { useTranslations } from "next-intl";
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import { HardDrive, Puzzle, Code2, Shield } from "lucide-react";
+import { FlaskConical, BookOpen, Hammer, Sparkles } from "lucide-react";
 
 const principles = [
-  { key: "localFirst", icon: HardDrive },
-  { key: "modular", icon: Puzzle },
-  { key: "openSource", icon: Code2 },
-  { key: "sovereign", icon: Shield },
+  { key: "experiment", icon: FlaskConical },
+  { key: "learnPublic", icon: BookOpen },
+  { key: "buildUnderstand", icon: Hammer },
+  { key: "delight", icon: Sparkles },
 ] as const;
 
 export default function Philosophy() {

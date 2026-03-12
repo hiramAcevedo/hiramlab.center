@@ -5,19 +5,21 @@ import { useTranslations } from "next-intl";
 import { Menu, X, ExternalLink } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "@/i18n/navigation";
-import Image from "next/image";
 import ThemeToggle from "./ThemeToggle";
 import LocaleSwitch from "./LocaleSwitch";
-import { useTheme } from "@/hooks/useTheme";
+import FlaskIcon from "./FlaskIcon";
 
 export default function Header() {
   const t = useTranslations("header");
   const [scrolled, setScrolled] = useState(false);
+  const [pastHero, setPastHero] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const theme = useTheme();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 20);
+      setPastHero(window.scrollY > window.innerHeight * 0.7);
+    };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
@@ -30,75 +32,68 @@ export default function Header() {
           : "bg-transparent"
       }`}
     >
-      <div className="max-w-6xl mx-auto px-6 h-16 grid grid-cols-[auto_1fr_auto] items-center">
-        <div className="flex items-center gap-4">
-          {/* Hamburger (mobile only, left side) */}
-          <button
-            className="md:hidden w-9 h-9 flex items-center justify-center"
-            onClick={() => setMobileOpen(!mobileOpen)}
-            aria-label="Toggle menu"
-          >
-            {mobileOpen ? <X size={20} /> : <Menu size={20} />}
-          </button>
+      <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+        {/* Left: Flask icon + HiramLab text slide */}
+        <Link href="/" aria-label="Home" className="relative flex items-center h-10 gap-3">
+          {/* Flask icon — always visible */}
+          <div className="shrink-0">
+            <FlaskIcon size={44} />
+          </div>
 
-          {/* HiramLab wordmark */}
-          <Link href="/" className="flex items-center">
-            <Image
-              src={
-                theme === "dark"
-                  ? "/assets/main-lab-dark-yellow.webp"
-                  : "/assets/main-lab-light.webp"
-              }
-              alt="HiramLab"
-              width={120}
-              height={28}
-              priority
-              className="hidden sm:block h-7 w-auto"
-            />
-            <Image
-              src={
-                theme === "dark"
-                  ? "/assets/lab-short-dark-yellow.webp"
-                  : "/assets/lab-short-light.webp"
-              }
-              alt="HiLab"
-              width={40}
-              height={28}
-              priority
-              className="sm:hidden h-7 w-auto"
-            />
-          </Link>
+          {/* "HiramLab" text — slides in from the right when scrolled past hero */}
+          <span
+            className={`whitespace-nowrap text-xl font-bold font-[family-name:var(--font-heading)] text-[var(--ink)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              pastHero
+                ? "translate-x-0 opacity-100 max-w-[120px]"
+                : "-translate-x-4 opacity-0 max-w-0"
+            } overflow-hidden`}
+          >
+            Hiram<span className="text-[var(--accent)]">Lab</span>
+          </span>
+        </Link>
+
+        {/* Desktop nav + toggles pushed right */}
+        <div className="hidden md:flex items-center justify-end gap-6">
+          <nav className="flex items-center gap-6">
+            <Link
+              href="/projects"
+              className="relative text-base font-bold text-[var(--ink)] hover:text-[var(--accent)] transition-colors font-[family-name:var(--font-heading)] pb-1 after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-0 after:bg-[var(--ink)] hover:after:w-full after:transition-all after:duration-200"
+            >
+              {t("projects")}
+            </Link>
+            <Link
+              href="/contact"
+              className="relative text-base font-bold text-[var(--ink)] hover:text-[var(--accent)] transition-colors font-[family-name:var(--font-heading)] pb-1 after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-0 after:bg-[var(--ink)] hover:after:w-full after:transition-all after:duration-200"
+            >
+              {t("contact")}
+            </Link>
+            <a
+              href="https://hiram.work"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="relative text-base font-bold text-[var(--accent)] hover:opacity-80 transition-opacity font-[family-name:var(--font-heading)] inline-flex items-center gap-1 pb-1 after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-0 after:bg-[var(--accent)] hover:after:w-full after:transition-all after:duration-200"
+            >
+              {t("founder")} <ExternalLink size={14} />
+            </a>
+          </nav>
+
+          <div className="flex items-center gap-3">
+            <LocaleSwitch />
+            <ThemeToggle />
+          </div>
         </div>
 
-        <nav className="hidden md:flex items-center justify-center gap-8">
-          <Link
-            href="/projects"
-            className="text-base font-medium text-[var(--ink)]/70 hover:text-[var(--ink)] transition-colors font-[family-name:var(--font-heading)]"
-          >
-            {t("projects")}
-          </Link>
-          <Link
-            href="/contact"
-            className="text-base font-medium text-[var(--ink)]/70 hover:text-[var(--ink)] transition-colors font-[family-name:var(--font-heading)]"
-          >
-            {t("contact")}
-          </Link>
-          <a
-            href="https://hiram.work"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-base font-medium text-[var(--accent)] hover:opacity-80 transition-opacity font-[family-name:var(--font-heading)] inline-flex items-center gap-1"
-          >
-            {t("founder")} <ExternalLink size={14} />
-          </a>
-        </nav>
-
-        <div className="hidden md:flex items-center justify-end gap-3">
-          <LocaleSwitch />
-          <ThemeToggle />
-        </div>
+        {/* Mobile hamburger */}
+        <button
+          className="md:hidden w-9 h-9 flex items-center justify-center"
+          onClick={() => setMobileOpen(!mobileOpen)}
+          aria-label="Toggle menu"
+        >
+          {mobileOpen ? <X size={20} /> : <Menu size={20} />}
+        </button>
       </div>
 
+      {/* Mobile menu */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
@@ -111,14 +106,14 @@ export default function Header() {
               <Link
                 href="/projects"
                 onClick={() => setMobileOpen(false)}
-                className="text-lg font-medium font-[family-name:var(--font-heading)]"
+                className="text-lg font-bold font-[family-name:var(--font-heading)]"
               >
                 {t("projects")}
               </Link>
               <Link
                 href="/contact"
                 onClick={() => setMobileOpen(false)}
-                className="text-lg font-medium font-[family-name:var(--font-heading)]"
+                className="text-lg font-bold font-[family-name:var(--font-heading)]"
               >
                 {t("contact")}
               </Link>
@@ -126,7 +121,7 @@ export default function Header() {
                 href="https://hiram.work"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-lg font-medium text-[var(--accent)] font-[family-name:var(--font-heading)] inline-flex items-center gap-1"
+                className="text-lg font-bold text-[var(--accent)] font-[family-name:var(--font-heading)] inline-flex items-center gap-1"
               >
                 {t("founder")} <ExternalLink size={14} />
               </a>
@@ -138,6 +133,7 @@ export default function Header() {
           </motion.div>
         )}
       </AnimatePresence>
+
     </header>
   );
 }

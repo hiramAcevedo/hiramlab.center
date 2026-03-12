@@ -3,11 +3,13 @@
     "projects": "Proyectos",
     "contact": "Contacto",
     "enterLab": "Entrar al Lab",
-    "founder": "El Constructor → hiram.work"
+    "founder": "Sobre Hiram"
   },
   "hero": {
-    "subtitle": "Plataforma Personal de I+D — Infraestructura Soberana, IA Local y Open Source",
-    "tagline": "Explorando la intersección de IA local, arquitectura modular y computación soberana.",
+    "subtitle": "Laboratorio Personal de I+D — Experimentos en IA, Arquitectura Web y Open Source",
+    "tagline": "Donde las ideas se convierten en herramientas. Construyendo, rompiendo y aprendiendo en público.",
+    "byLine": "un proyecto de Hiram Acevedo",
+    "byLineTooltip": "¿Quién es? ↓",
     "exploreProjects": "Explorar Proyectos",
     "contactUs": "Contacto"
   },
@@ -17,21 +19,31 @@
   },
   "philosophy": {
     "title": "Filosofía",
-    "localFirst": {
-      "title": "Local-First",
-      "desc": "Ejecuta modelos de IA y servicios en tu propio hardware. Sin dependencia de la nube, sin fugas de datos."
+    "experiment": {
+      "title": "Experimentar",
+      "desc": "Cada proyecto empieza con un '¿y si...?' Construye rápido, prueba supuestos e itera hasta que la idea funcione."
     },
-    "modular": {
-      "title": "Modular",
-      "desc": "Cada herramienta es una unidad componible. Mezcla, reemplaza, extiende — sin romper la cadena."
+    "learnPublic": {
+      "title": "Aprender en Público",
+      "desc": "Comparte el proceso, no solo el resultado. Código abierto, write-ups y post-mortems honestos."
     },
-    "openSource": {
-      "title": "Open Source",
-      "desc": "El conocimiento debe ser libre. Las herramientas deben ser auditables. El código debe compartirse."
+    "buildUnderstand": {
+      "title": "Construir para Entender",
+      "desc": "La mejor forma de aprender una tecnología es lanzar algo real con ella. Sin tutoriales — problemas reales."
     },
-    "sovereign": {
-      "title": "Soberano",
-      "desc": "Sé dueño de tu infraestructura. Sé dueño de tus datos. Sé dueño de tu identidad digital."
+    "delight": {
+      "title": "El Detalle Importa",
+      "desc": "Animaciones suaves, APIs limpias, código legible. La calidad importa en cada capa del stack."
+    }
+  },
+  "whosHiram": {
+    "title": "¿Quién es Hiram?",
+    "bio": "Desarrollador fullstack, experimentador constante, y la persona detrás de cada proyecto en este lab. Actualmente terminando la carrera en la Universidad de Guadalajara mientras construye herramientas que combinan IA con problemas del mundo real.",
+    "cta": "Perfil Completo",
+    "stats": {
+      "projects": "21+ proyectos entregados",
+      "gpa": "Promedio 95.64",
+      "stack": "Next.js · Java · Python · IA"
     }
   },
   "projects": {
@@ -59,23 +71,35 @@
   },
   "contact": {
     "title": "Contacto",
-    "subtitle": "¿Interesado en colaborar o tienes una pregunta sobre un proyecto?",
+    "subtitle": "Conferencias, colaboraciones, alianzas de marca — construyamos algo juntos.",
+    "hiringTitle": "¿Buscas contratar o necesitas un proyecto?",
+    "hiringDesc": "Ve a hiram.work para contrataciones y proyectos freelance.",
+    "tabs": {
+      "collaboration": "Colaboración",
+      "conference": "Conferencia",
+      "brand": "Marca / Sponsor"
+    },
+    "tabDesc": {
+      "collaboration": "Contribuciones open-source, proyectos conjuntos, alianzas de investigación o colaboraciones técnicas.",
+      "conference": "Invitaciones a charlas, talleres, paneles o meetups.",
+      "brand": "Patrocinios, alianzas de marca, reseñas de producto o colaboraciones de contenido."
+    },
     "name": "Nombre",
     "email": "Correo",
-    "subject": "Asunto",
+    "organization": "Organización",
+    "optional": "opcional",
+    "orgPlaceholder": "Tu empresa, evento o comunidad",
     "message": "Mensaje",
     "send": "Enviar Mensaje",
     "sending": "Enviando...",
-    "success": "¡Mensaje enviado! Responderemos pronto.",
+    "success": "¡Mensaje enviado! Te responderemos pronto.",
     "error": "Algo salió mal. Intenta de nuevo.",
     "namePlaceholder": "Tu nombre",
     "emailPlaceholder": "tu@ejemplo.com",
-    "messagePlaceholder": "Cuéntanos sobre tu idea...",
-    "subjects": {
-      "collaboration": "Colaboración",
-      "job": "Oportunidad Laboral",
-      "question": "Pregunta",
-      "other": "Otro"
+    "messagePlaceholders": {
+      "collaboration": "Cuéntanos sobre el proyecto o idea en la que te gustaría colaborar...",
+      "conference": "Detalles del evento, fechas, tema y qué buscas en un ponente...",
+      "brand": "Tu marca, la oportunidad y cómo ves la colaboración..."
     }
   },
   "footer": {
