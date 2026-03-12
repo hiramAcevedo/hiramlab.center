@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
@@ -36,53 +37,68 @@ export default function FeaturedProjects({ projects }: FeaturedProjectsProps) {
               initial={{ opacity: 0, y: 30 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: i * 0.1, duration: 0.4 }}
-              className="group relative bg-[var(--surface-1)] border border-[var(--border)] rounded-xl p-6 hover:border-[var(--accent)] transition-all duration-300 blueprint-grid"
+              className="group relative bg-[var(--surface-1)] border border-[var(--border)] rounded-xl overflow-hidden hover:border-[var(--accent)] transition-all duration-300 blueprint-grid"
             >
-              <div className="flex items-start justify-between mb-3">
-                <h3 className="text-xl font-bold font-[family-name:var(--font-heading)]">
-                  {project.title}
-                </h3>
-                <div className="flex items-center gap-2">
-                  {project.status === "active" && <PulsingNode size={8} />}
-                  <span className="text-xs font-[family-name:var(--font-code)] text-[var(--ink)]/40 uppercase">
-                    {project.status}
-                  </span>
+              {/* Project image */}
+              {project.image && (
+                <div className="h-44 relative overflow-hidden bg-[var(--surface-2)]">
+                  <Image
+                    src={project.image}
+                    alt={project.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    className="object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                  />
                 </div>
-              </div>
+              )}
 
-              <p className="text-sm text-[var(--ink)]/60 mb-4 leading-relaxed">
-                {project.description}
-              </p>
+              <div className="p-6">
+                <div className="flex items-start justify-between mb-3">
+                  <h3 className="text-xl font-bold font-[family-name:var(--font-heading)]">
+                    {project.title}
+                  </h3>
+                  <div className="flex items-center gap-2">
+                    {project.status === "active" && <PulsingNode size={8} />}
+                    <span className="text-xs font-[family-name:var(--font-code)] text-[var(--ink)]/40 uppercase">
+                      {project.status}
+                    </span>
+                  </div>
+                </div>
 
-              <div className="flex flex-wrap gap-1.5 mb-4">
-                {project.stack.map((tech) => (
-                  <span
-                    key={tech}
-                    className="px-2 py-0.5 text-xs bg-[var(--surface-2)] rounded font-[family-name:var(--font-code)] text-[var(--ink)]/70"
+                <p className="text-sm text-[var(--ink)]/60 mb-4 leading-relaxed">
+                  {project.description}
+                </p>
+
+                <div className="flex flex-wrap gap-1.5 mb-4">
+                  {project.stack.map((tech) => (
+                    <span
+                      key={tech}
+                      className="px-2 py-0.5 text-xs bg-[var(--surface-2)] rounded font-[family-name:var(--font-code)] text-[var(--ink)]/70"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="flex items-center gap-4">
+                  <Link
+                    href={`/projects/${project.slug}`}
+                    className="text-sm text-[var(--accent)] hover:underline font-medium flex items-center gap-1"
                   >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-
-              <div className="flex items-center gap-4">
-                <Link
-                  href={`/projects/${project.slug}`}
-                  className="text-sm text-[var(--accent)] hover:underline font-medium flex items-center gap-1"
-                >
-                  View Details <ArrowRight size={14} />
-                </Link>
-                {project.liveUrl && (
-                  <a
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-sm text-[var(--ink)]/50 hover:text-[var(--ink)] flex items-center gap-1"
-                  >
-                    <ExternalLink size={14} />
-                    Live
-                  </a>
-                )}
+                    View Details <ArrowRight size={14} />
+                  </Link>
+                  {project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-sm text-[var(--ink)]/50 hover:text-[var(--ink)] flex items-center gap-1"
+                    >
+                      <ExternalLink size={14} />
+                      Live
+                    </a>
+                  )}
+                </div>
               </div>
             </motion.div>
           ))}

@@ -35,6 +35,8 @@ export default async function ProjectPage({
           stack={project.stack}
           liveUrl={project.liveUrl}
           repoUrl={project.repoUrl}
+          image={project.image}
+          extraImages={project.extraImages}
         >
           <MDXRemote source={project.content} />
         </ProjectSheet>

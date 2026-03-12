@@ -13,6 +13,8 @@ export interface ProjectMeta {
   liveUrl?: string;
   repoUrl?: string;
   featured?: boolean;
+  image?: string;
+  extraImages?: string[];
 }
 
 export interface Project extends ProjectMeta {

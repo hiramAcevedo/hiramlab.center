@@ -15,6 +15,7 @@ stack:
   - mlx-whisper
   - SQLite
 category: ai
+image: /projects/HanziFlow-card.png
 repoUrl: https://github.com/hiramAcevedo/hanziflow-writer
 ---
 
@@ -24,14 +25,12 @@ A comprehensive ecosystem of 6 interconnected tools designed for Mandarin Chines
 
 ## Architecture
 
-| Tool | Purpose | Stack |
-|------|---------|-------|
-| **Writer** | Character practice & dictionary | Next.js, Hanzi Writer, CC-CEDICT |
-| **Server** | Backend API & data persistence | Python, FastAPI, SQLite (WAL) |
-| **OCR** | Screen text recognition | PaddleOCR v5, Tkinter, Ollama |
-| **Echo** | Audio transcription pipeline | mlx-whisper, yt-dlp, Ollama |
-| **Talk** | Real-time conversation | mlx-whisper, Kokoro TTS, Sherpa-ONNX |
-| **HSK Pipeline** | Vocabulary ETL | BeautifulSoup, SQLite, 11,545 entries |
+- **Writer** — Character practice & dictionary. Built with Next.js, Hanzi Writer, CC-CEDICT.
+- **Server** — Backend API & data persistence. Built with Python, FastAPI, SQLite (WAL).
+- **OCR** — Screen text recognition. Built with PaddleOCR v5, Tkinter, Ollama.
+- **Echo** — Audio transcription pipeline. Built with mlx-whisper, yt-dlp, Ollama.
+- **Talk** — Real-time conversation. Built with mlx-whisper, Kokoro TTS, Sherpa-ONNX.
+- **HSK Pipeline** — Vocabulary ETL. Built with BeautifulSoup, SQLite. 11,545 entries processed.
 
 ## Key Principles
 
