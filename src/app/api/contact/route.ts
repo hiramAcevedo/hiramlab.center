@@ -36,7 +36,7 @@ export async function POST(request: NextRequest) {
 
     const resend = getResend();
     await resend.emails.send({
-      from: "HiramLab Contact <contact@hiramlab.center>",
+      from: "HiramLab Contact <contact@hiram.work>",
       to: "admin@hiramlab.center",
       subject: `[${subject}] New message from ${name}`,
       replyTo: email,
